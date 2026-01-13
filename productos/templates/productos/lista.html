@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <title>Lista de Productos</title>
+</head>
+<body>
+    <h1>Productos</h1>
+    <a href="{% url 'crear_producto' %}">Agregar producto</a>
+    <ul>
+        {% for producto in productos %}
+            <li>
+                {{ producto.nombre }} - ${{ producto.precio }}
+                (Stock: {{ producto.stock }})
+            </li>
+        {% empty %}
+            <li>No hay productos registrados</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

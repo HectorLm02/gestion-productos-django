@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <title>Eliminar producto</title>
+</head>
+<body>
+    <h1>¿Eliminar {{ producto.nombre }}?</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Sí, eliminar</button>
+    </form>
+
+    <a href="{% url 'lista_productos' %}">Cancelar</a>
+</body>
+</html>
